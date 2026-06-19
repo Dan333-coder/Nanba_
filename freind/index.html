@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Liquor and Cigarette Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-card">
+            <h1 class="welcome-heading">Hello nanba</h1>
+            <form id="welcome-form">
+                <div class="welcome-question">
+                    <label for="body-count">How many body counts?</label>
+                    <div class="question-options">
+                        <input type="number" id="body-count" min="0" placeholder="Enter number">
+                        <button type="button" class="option-btn" data-value="none" data-field="body-count">None</button>
+                    </div>
+                </div>
+
+                <div class="welcome-question">
+                    <label>What's your gender?</label>
+                    <div class="question-options">
+                        <button type="button" class="option-btn" data-value="male" data-field="gender">Male</button>
+                        <button type="button" class="option-btn" data-value="gay" data-field="gender">Gay</button>
+                        <button type="button" class="option-btn" data-value="none" data-field="gender">None</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="welcome-btn">Welcome</button>
+            </form>
+        </div>
+    </div>
+    <header>
+        <h1>ciquor</h1>
+        <p>Calculate your monthly liquor and cigarette expenses</p>
+    </header>
+    <main>
+        <div class="container">
+            <form id="calculator-form">
+            <div class="calculators">
+                <div class="product-card">
+                    <h2>Liquor Calculator</h2>
+                    <div class="form-group">
+                        <label for="liquor-daily">Daily liquor consumption (Bottles):</label>
+                        <input type="number" id="liquor-daily" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="liquor-price">Total price (₹):</label>
+                        <input type="number" id="liquor-price" min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <h2>Cigarette Calculator</h2>
+                    <div class="form-group">
+                        <label for="cig-daily">Daily cigarettes (number):</label>
+                        <input type="number" id="cig-daily" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="cig-price">Total price (₹):</label>
+                        <input type="number" id="cig-price" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+            
+                <button type="submit" class="cta-button">Touch Me</button>
+            </form>
+            
+            <div id="results" class="hidden results-card">
+                <h2>Your Spending Summary</h2>
+                <table class="results-table">
+                    <tbody>
+                        <tr>
+                            <td>Bottles</td>
+                            <td id="liquor-units"></td>
+                        </tr>
+                        <tr>
+                            <td>Liquor Cost</td>
+                            <td id="liquor-cost"></td>
+                        </tr>
+                        <tr>
+                            <td>No of Cigarettes</td>
+                            <td id="cig-packs"></td>
+                        </tr>
+                        <tr>
+                            <td>Cigarette Cost</td>
+                            <td id="cig-cost"></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Total Cost</td>
+                            <td id="total-cost"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="history" class="hidden history-card">
+                <h2>Spending History</h2>
+                <div class="clear-options">
+                    <button id="clear-week" class="clear-option">Clear Last Week</button>
+                    <button id="clear-month" class="clear-option">Clear Last Month</button>
+                    <button id="clear-year" class="clear-option">Clear Last Year</button>
+                    <button id="clear-all" class="clear-option clear-all">Clear All</button>
+                </div>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Liquor Cost</th>
+                            <th>Cigarette Cost</th>
+                            <th>Total Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Premium Calculator. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
